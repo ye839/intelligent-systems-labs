@@ -10,7 +10,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Тесты без модели (логика гейта)
         run: python -m lr7.tests_gate
-      - name: Регрессионный гейт (база против кандидата)
+
+      - name: Гейт A/A — база против базы (должен быть PASS)
+        run: python -m lr7.gate reports/lr7_summary_base.json reports/lr7_summary_aa.json
+
+      - name: Гейт база → кандидат (эксперимент ЛР7, ожидается FAIL)
+        continue-on-error: true
         run: python -m lr7.gate reports/lr7_summary_base.json reports/lr7_summary_cand.json

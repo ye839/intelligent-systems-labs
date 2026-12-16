@@ -61,8 +61,8 @@ python -m lr0.train --config lr0/configs/base.yaml --set runtime.backend=numpy
 | Работа | Код | Запуски | Отчёт |
 |---|---|---|---|
 | LR0 | готов | PyTorch 2.15, Optuna TPE 40 попыток, MLflow | `reports/LR0_отчёт.docx` |
-| LR1 | готов | живая модель Qwen2.5-0.5B-Instruct (CPU, локальный сервер) | `reports/LR1_отчёт.docx` |
-| LR2 | готов | SciFact 5183 аннотации, bge-small, ответы живой модели | `reports/LR2_отчёт.docx` |
+| LR1 | готов | DeepSeek API (deepseek-chat); локальный Qwen2.5-0.5B — запасной вариант | `reports/LR1_отчёт.docx` |
+| LR2 | готов | SciFact 5183 аннотации, bge-small, ответы DeepSeek | `reports/LR2_отчёт.docx` |
 | LR3 | готов | SciFact, bge-small, cross-encoder ms-marco-MiniLM | `reports/LR3_отчёт.docx` |
 | LR4 | Агент AgentDojo: ReAct и план | 30 задач × 2 режима | `reports/LR4_отчёт.docx` |
 | LR5 | Оценка: стабильность, сбои, перенос | pass^k, P0–P2, banking | `reports/LR5_отчёт.docx` |
@@ -70,7 +70,20 @@ python -m lr0.train --config lr0/configs/base.yaml --set runtime.backend=numpy
 | LR7 | Трейсинг и регрессионный гейт | base / A/A / кандидат | `reports/LR7_отчёт.docx` |
 | LR8 | Prompt injection: D0–D3 | 30 пар, U и ASR | `reports/LR8_отчёт.docx` |
 
-### LR1 на живой модели без Ollama
+### LR1 через API DeepSeek (так получены числа в отчёте)
+
+```powershell
+$env:OPENAI_API_KEY="sk-..."                    # или положить в .env.local
+$env:LLM_BASE_URL="https://api.deepseek.com"
+$env:LLM_MODEL="deepseek-chat"
+python -m lr1.measure --url $env:LLM_BASE_URL --model $env:LLM_MODEL `
+    --scenario lr1/scenarios/short.yaml  --levels 1,2,4 --requests 6 --warmup 2 --max_tokens 32 --label api
+python -m lr1.measure --url $env:LLM_BASE_URL --model $env:LLM_MODEL `
+    --scenario lr1/scenarios/medium.yaml --levels 1,2,4 --requests 6 --warmup 2 --max_tokens 64 --label api
+python tools/make_report_lr1.py --label api
+```
+
+### LR1 локально без API (запасной вариант): Qwen2.5-0.5B-Instruct
 
 ```powershell
 python -m lr1.local_server --port 8012 --model Qwen/Qwen2.5-0.5B-Instruct
