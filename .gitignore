@@ -20,3 +20,5 @@ data/_ex/
 data/scifact.tar.gz
 data/lr2_index.npz
 _*.py
+.env
+~$*

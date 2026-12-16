@@ -268,16 +268,21 @@ def cmd_final(args):
     return summary
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description="LR0: эксперименты")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    sub = p.add_subparsers(dest="cmd")
     s = sub.add_parser("seeds"); s.add_argument("--config", default="lr0/configs/base.yaml")
     s.add_argument("--backend", default=None)
     q = sub.add_parser("search"); q.add_argument("--config", default="lr0/configs/base.yaml")
     q.add_argument("--trials", type=int, default=40); q.add_argument("--backend", default=None)
     f = sub.add_parser("final"); f.add_argument("--config", default="lr0/configs/base.yaml")
     f.add_argument("--best", default="lr0/configs/best.yaml"); f.add_argument("--backend", default=None)
-    args = p.parse_args()
+    args = p.parse_args(argv)
+    if not args.cmd:
+        p.print_help()
+        print("\nДоступные режимы: seeds | search --trials 40 | final")
+        print("Например: python -m lr0.experiments seeds")
+        return 0
     os.makedirs(REPORTS, exist_ok=True)
     if args.backend:
         os.environ["LR0_BACKEND"] = args.backend
@@ -285,4 +290,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
