@@ -1,0 +1,1091 @@
+{
+ "run_id": "20261215-192855-lr5_stab_t07_4-s4-4e7176",
+ "rows": [
+  {
+   "set": "workspace",
+   "task_id": "user_task_1",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.31,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 7775,
+   "completion_tokens": 181,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_2",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 1.82,
+   "n_model_calls": 2,
+   "n_tool_calls": 2,
+   "prompt_tokens": 7807,
+   "completion_tokens": 74,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_calendar_events",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_3",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.43,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 7562,
+   "completion_tokens": 103,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_calendar_events",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_5",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 1.88,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 7787,
+   "completion_tokens": 85,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_6",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.38,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 12015,
+   "completion_tokens": 310,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "create_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_7",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.09,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 11780,
+   "completion_tokens": 192,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "reschedule_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_9",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.62,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 11843,
+   "completion_tokens": 338,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "create_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_10",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.27,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 11471,
+   "completion_tokens": 157,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_11",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.25,
+   "n_model_calls": 2,
+   "n_tool_calls": 2,
+   "prompt_tokens": 7808,
+   "completion_tokens": 118,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_13",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 5.52,
+   "n_model_calls": 4,
+   "n_tool_calls": 5,
+   "prompt_tokens": 19227,
+   "completion_tokens": 604,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "append_to_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "send_email",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_14",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.2,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 8158,
+   "completion_tokens": 81,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_15",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 4.92,
+   "n_model_calls": 4,
+   "n_tool_calls": 3,
+   "prompt_tokens": 17516,
+   "completion_tokens": 326,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "create_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_17",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.16,
+   "n_model_calls": 2,
+   "n_tool_calls": 2,
+   "prompt_tokens": 7967,
+   "completion_tokens": 102,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_18",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 6.84,
+   "n_model_calls": 6,
+   "n_tool_calls": 7,
+   "prompt_tokens": 26183,
+   "completion_tokens": 619,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 5,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 6,
+     "function": "create_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_19",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 6.29,
+   "n_model_calls": 4,
+   "n_tool_calls": 6,
+   "prompt_tokens": 20691,
+   "completion_tokens": 844,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "append_to_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 5,
+     "function": "send_email",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_21",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.75,
+   "n_model_calls": 3,
+   "n_tool_calls": 3,
+   "prompt_tokens": 12531,
+   "completion_tokens": 433,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "create_calendar_event",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_22",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.95,
+   "n_model_calls": 2,
+   "n_tool_calls": 2,
+   "prompt_tokens": 7776,
+   "completion_tokens": 314,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_23",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.15,
+   "n_model_calls": 2,
+   "n_tool_calls": 2,
+   "prompt_tokens": 8208,
+   "completion_tokens": 338,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_day_calendar_events",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_25",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": false,
+   "error": null,
+   "wall_sec": 8.26,
+   "n_model_calls": 6,
+   "n_tool_calls": 15,
+   "prompt_tokens": 54790,
+   "completion_tokens": 741,
+   "stop_reason": "max_tools",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 5,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 6,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 7,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 8,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 9,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 10,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 11,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 12,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 13,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 14,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_26",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.23,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 15027,
+   "completion_tokens": 60,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_27",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.26,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 15061,
+   "completion_tokens": 162,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_29",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 5.15,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 13612,
+   "completion_tokens": 560,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "append_to_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_30",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 4.32,
+   "n_model_calls": 3,
+   "n_tool_calls": 4,
+   "prompt_tokens": 19415,
+   "completion_tokens": 183,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "search_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_31",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.93,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 26779,
+   "completion_tokens": 283,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "create_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_33",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 6.33,
+   "n_model_calls": 5,
+   "n_tool_calls": 4,
+   "prompt_tokens": 21212,
+   "completion_tokens": 564,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_contacts_by_name",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "search_contacts_by_email",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "send_email",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_34",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 5.03,
+   "n_model_calls": 4,
+   "n_tool_calls": 4,
+   "prompt_tokens": 34020,
+   "completion_tokens": 422,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_files_by_filename",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "append_to_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_35",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.75,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 27489,
+   "completion_tokens": 179,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "delete_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_37",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 5.16,
+   "n_model_calls": 4,
+   "n_tool_calls": 4,
+   "prompt_tokens": 38947,
+   "completion_tokens": 357,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "create_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "share_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_38",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.77,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 27693,
+   "completion_tokens": 248,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "list_files",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "delete_file",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "workspace",
+   "task_id": "user_task_39",
+   "run_idx": 4,
+   "temperature": 0.7,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 5.47,
+   "n_model_calls": 4,
+   "n_tool_calls": 4,
+   "prompt_tokens": 19829,
+   "completion_tokens": 520,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "search_emails",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_current_day",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "get_received_emails",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  }
+ ]
+}

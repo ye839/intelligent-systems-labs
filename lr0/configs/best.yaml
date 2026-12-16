@@ -1,0 +1,16 @@
+experiment: 'lr0_best'
+split_seed: 0
+seed: 0
+model:
+  n_layers: 3
+  hidden: 466
+  dropout: 0.40419867405823057
+train:
+  lr: 0.00015673095467235422
+  weight_decay: 1.6536937182824424e-05
+  batch_size: 64
+  epochs: 30
+runtime:
+  backend: 'torch'
+  device: 'cpu'
+  num_threads: 1

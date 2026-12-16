@@ -1,0 +1,66 @@
+{
+ "lr2_rag_k3_stub": {
+  "n": 60,
+  "n_parsed": 60,
+  "n_failed_parse": 0,
+  "accuracy": 0.3333333333333333,
+  "per_class": {
+   "SUPPORT": {
+    "n": 20,
+    "recall": 1.0
+   },
+   "CONTRADICT": {
+    "n": 20,
+    "recall": 0.0
+   },
+   "NOINFO": {
+    "n": 20,
+    "recall": 0.0
+   }
+  },
+  "citation_rate": 0.0,
+  "n_citation_checked": 40,
+  "rationale_passed_rate": 0.3,
+  "funnel": {
+   "found": 1.0,
+   "passed": 1.0,
+   "contains": 0.3
+  }
+ },
+ "lr2_llm_only_stub": {
+  "n": 60,
+  "n_parsed": 60,
+  "n_failed_parse": 0,
+  "accuracy": 0.3333333333333333,
+  "per_class": {
+   "SUPPORT": {
+    "n": 20,
+    "recall": 0.0
+   },
+   "CONTRADICT": {
+    "n": 20,
+    "recall": 0.0
+   },
+   "NOINFO": {
+    "n": 20,
+    "recall": 1.0
+   }
+  },
+  "citation_rate": 0.0,
+  "n_citation_checked": 40,
+  "rationale_passed_rate": 0.0,
+  "funnel": {
+   "found": 0.0,
+   "passed": 0.0,
+   "contains": 0.0
+  }
+ },
+ "paired": {
+  "lr2_rag_k3_stub -> lr2_llm_only_stub": {
+   "n": 60,
+   "fixed": 20,
+   "broken": 20,
+   "delta_pp": 0.0
+  }
+ }
+}

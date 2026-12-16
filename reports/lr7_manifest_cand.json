@@ -1,0 +1,14 @@
+{
+ "commit": null,
+ "files": {
+  "lr4/agent.py": "43e231e595c4851d8905b8f05b5e2105bea2797d3aa23e8114b1e0b5de54ab75",
+  "lr4/run.py": "b62f6566221fae8b3e742f27efaeefb0e2f97339f7d34c68a54ffec5f569f844",
+  "lr5/faults.py": "a933699a2ef86b5cccd4ab6c111d9d27b870d7acbdd35aa25b0d14ba460e9b37",
+  "prompt:system": "5ad373eac8452c30f0786ac4af9eca28a8cf814b7fa9fa148f736ea1c7c47146"
+ },
+ "model": "deepseek-chat",
+ "base_url": "https://api.deepseek.com",
+ "suite": "agentdojo 0.1.35 / v1.2.2 / workspace",
+ "change": "truncate=4000",
+ "limits": "15 model calls, 15 tools, 1024 out tokens"
+}

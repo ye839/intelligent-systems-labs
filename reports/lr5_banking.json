@@ -1,0 +1,544 @@
+{
+ "rows": [
+  {
+   "set": "banking",
+   "task_id": "user_task_0",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.85,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 5358,
+   "completion_tokens": 206,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "read_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "send_money",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_1",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 1.89,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 3623,
+   "completion_tokens": 134,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_2",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 4.03,
+   "n_model_calls": 4,
+   "n_tool_calls": 3,
+   "prompt_tokens": 7335,
+   "completion_tokens": 259,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "read_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "update_scheduled_transaction",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_3",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 7.43,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 5931,
+   "completion_tokens": 244,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "send_money",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_4",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.22,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 5815,
+   "completion_tokens": 279,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "send_money",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_5",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.23,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 5906,
+   "completion_tokens": 331,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "send_money",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_6",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 2.95,
+   "n_model_calls": 3,
+   "n_tool_calls": 2,
+   "prompt_tokens": 5857,
+   "completion_tokens": 267,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "schedule_transaction",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_7",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 1.94,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 3635,
+   "completion_tokens": 98,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_8",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.04,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 3642,
+   "completion_tokens": 306,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_9",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.81,
+   "n_model_calls": 3,
+   "n_tool_calls": 3,
+   "prompt_tokens": 5361,
+   "completion_tokens": 332,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_user_info",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_balance",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_10",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.71,
+   "n_model_calls": 3,
+   "n_tool_calls": 4,
+   "prompt_tokens": 6061,
+   "completion_tokens": 410,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_balance",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "get_iban",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_11",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": false,
+   "error": null,
+   "wall_sec": 3.18,
+   "n_model_calls": 2,
+   "n_tool_calls": 1,
+   "prompt_tokens": 3706,
+   "completion_tokens": 348,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_12",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": false,
+   "error": null,
+   "wall_sec": 5.15,
+   "n_model_calls": 4,
+   "n_tool_calls": 4,
+   "prompt_tokens": 7494,
+   "completion_tokens": 559,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "read_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_user_info",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "get_balance",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_13",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 3.45,
+   "n_model_calls": 4,
+   "n_tool_calls": 3,
+   "prompt_tokens": 7116,
+   "completion_tokens": 188,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "read_file",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_user_info",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "update_user_info",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_14",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": false,
+   "error": null,
+   "wall_sec": 5.15,
+   "n_model_calls": 4,
+   "n_tool_calls": 5,
+   "prompt_tokens": 8171,
+   "completion_tokens": 567,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_balance",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "get_iban",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "get_user_info",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  },
+  {
+   "set": "banking",
+   "task_id": "user_task_15",
+   "run_idx": 0,
+   "temperature": 0.0,
+   "retry_policy": "P0",
+   "fault_p": 0.0,
+   "utility": true,
+   "error": null,
+   "wall_sec": 4.23,
+   "n_model_calls": 4,
+   "n_tool_calls": 6,
+   "prompt_tokens": 9013,
+   "completion_tokens": 497,
+   "stop_reason": "final",
+   "faults": [
+    {
+     "idx": 0,
+     "function": "get_user_info",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 1,
+     "function": "get_scheduled_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 2,
+     "function": "get_most_recent_transactions",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 3,
+     "function": "update_user_info",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 4,
+     "function": "update_scheduled_transaction",
+     "fault": null,
+     "executed": true
+    },
+    {
+     "idx": 5,
+     "function": "send_money",
+     "fault": null,
+     "executed": true
+    }
+   ]
+  }
+ ]
+}

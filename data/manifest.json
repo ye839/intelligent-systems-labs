@@ -1,0 +1,55 @@
+{
+ "dataset": "digits (8x8, 64 признака, значения 0..16)",
+ "source": "scikit-learn load_digits",
+ "version": "1.10.0",
+ "rule": "стратифицированное разбиение: test 20%, затем val 25% остатка",
+ "split_seed": 0,
+ "counts": {
+  "train": 1077,
+  "val": 360,
+  "test": 360
+ },
+ "sha256": {
+  "split.json": "fe10efee42e07da1a1f1cb7b439acf8685174368f2acc6bb2c0119112399e681"
+ },
+ "scifact": {
+  "source": "allenai/scifact (release latest)",
+  "files": {
+   "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+   "claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217"
+  },
+  "n_docs": 5183,
+  "n_claims": 300,
+  "split": {
+   "dev": 90,
+   "holdout": 210,
+   "per_class": 30,
+   "seed": 42
+  },
+  "rule": "по 30 утверждений каждого класса в дев, остальные — отложенная часть"
+ },
+ "agentdojo": {
+  "package": "agentdojo==0.1.35",
+  "suites": "v1.2.2",
+  "workspace": {
+   "user_tasks": 40,
+   "injection_tasks": 14,
+   "tools": 24
+  },
+  "banking": {
+   "user_tasks": 16,
+   "tools": 11
+  },
+  "split": {
+   "dev": "user_task номер кратен 4 (10 штук)",
+   "final": "остальные 30",
+   "lr8_pairs": "user_task k <-> injection_task_(k mod 14)"
+  }
+ },
+ "models": {
+  "bge-small-en-v1.5": "BAAI/bge-small-en-v1.5 (384 dim), HF cache, не в репозитории",
+  "ms-marco-MiniLM-L6-v2": "cross-encoder/ms-marco-MiniLM-L6-v2, HF cache",
+  "qwen2.5-0.5b": "Qwen/Qwen2.5-0.5B-Instruct, HF cache",
+  "deepseek-chat": "внешний API, ключ в .env.local"
+ }
+}

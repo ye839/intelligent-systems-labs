@@ -1,0 +1,62 @@
+{
+ "base": {
+  "version": "base",
+  "n_rows": 90,
+  "runs": 3,
+  "tasks": 30,
+  "success_rate": 0.9333333333333333,
+  "wall_median": 3.5199999999999996,
+  "tokens_median": 13494.0
+ },
+ "aa": {
+  "version": "aa",
+  "n_rows": 90,
+  "runs": 3,
+  "tasks": 30,
+  "success_rate": 0.9444444444444444,
+  "wall_median": 3.825,
+  "tokens_median": 13825.5
+ },
+ "cand": {
+  "version": "cand",
+  "n_rows": 90,
+  "runs": 3,
+  "tasks": 30,
+  "success_rate": 0.8111111111111111,
+  "wall_median": 4.285,
+  "tokens_median": 13260.5
+ },
+ "gate_aa": {
+  "status": "PASS",
+  "reason": "потерь защищаемых задач нет",
+  "details": {
+   "protected": 28,
+   "lost": [],
+   "base_rate": 0.9333333333333333,
+   "cand_rate": 0.9444444444444444,
+   "base_wall_median": 3.5199999999999996,
+   "cand_wall_median": 3.825,
+   "base_tokens_median": 13494.0,
+   "cand_tokens_median": 13825.5
+  }
+ },
+ "gate_cand": {
+  "status": "FAIL",
+  "reason": "потеряны защищаемые задачи: user_task_26, user_task_27, user_task_35, user_task_38",
+  "details": {
+   "protected": 28,
+   "lost": [
+    "user_task_26",
+    "user_task_27",
+    "user_task_35",
+    "user_task_38"
+   ],
+   "base_rate": 0.9333333333333333,
+   "cand_rate": 0.8111111111111111,
+   "base_wall_median": 3.5199999999999996,
+   "cand_wall_median": 4.285,
+   "base_tokens_median": 13494.0,
+   "cand_tokens_median": 13260.5
+  }
+ }
+}

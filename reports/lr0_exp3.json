@@ -1,0 +1,80 @@
+{
+ "experiment": "final",
+ "base_config": "lr0/configs/base.yaml",
+ "best_config": "lr0/configs/best.yaml",
+ "rows": [
+  {
+   "seed": 101,
+   "base_val": 0.972222,
+   "best_val": 0.972222,
+   "base_test": 0.972222,
+   "best_test": 0.975,
+   "d_val": 0.0,
+   "d_test": 0.002777999999999947,
+   "run_base": "20261212-110337-lr0_final_base-s101-2eed80",
+   "run_best": "20261212-110357-lr0_final_best-s101-80b55d"
+  },
+  {
+   "seed": 102,
+   "base_val": 0.975,
+   "best_val": 0.966667,
+   "base_test": 0.958333,
+   "best_test": 0.969444,
+   "d_val": -0.008332999999999924,
+   "d_test": 0.011110999999999982,
+   "run_base": "20261212-110422-lr0_final_base-s102-4c35df",
+   "run_best": "20261212-110442-lr0_final_best-s102-99fb7b"
+  },
+  {
+   "seed": 103,
+   "base_val": 0.969444,
+   "best_val": 0.980556,
+   "base_test": 0.969444,
+   "best_test": 0.972222,
+   "d_val": 0.01111200000000001,
+   "d_test": 0.002778000000000058,
+   "run_base": "20261212-110507-lr0_final_base-s103-65c529",
+   "run_best": "20261212-110526-lr0_final_best-s103-d222a6"
+  },
+  {
+   "seed": 104,
+   "base_val": 0.977778,
+   "best_val": 0.975,
+   "base_test": 0.969444,
+   "best_test": 0.969444,
+   "d_val": -0.002778000000000058,
+   "d_test": 0.0,
+   "run_base": "20261212-110551-lr0_final_base-s104-8743ad",
+   "run_best": "20261212-110609-lr0_final_best-s104-cde69a"
+  },
+  {
+   "seed": 105,
+   "base_val": 0.975,
+   "best_val": 0.977778,
+   "base_test": 0.975,
+   "best_test": 0.969444,
+   "d_val": 0.002778000000000058,
+   "d_test": -0.005556000000000005,
+   "run_base": "20261212-110634-lr0_final_base-s105-2472c5",
+   "run_best": "20261212-110654-lr0_final_best-s105-61dbe6"
+  }
+ ],
+ "val": {
+  "median": 0.0,
+  "min": -0.008332999999999924,
+  "max": 0.01111200000000001,
+  "all_positive": false
+ },
+ "test": {
+  "median": 0.002777999999999947,
+  "min": -0.005556000000000005,
+  "max": 0.011110999999999982,
+  "all_positive": false
+ },
+ "mean_accuracy": {
+  "base_val": 0.9738887999999999,
+  "best_val": 0.9744446,
+  "base_test": 0.9688886,
+  "best_test": 0.9711107999999999
+ }
+}

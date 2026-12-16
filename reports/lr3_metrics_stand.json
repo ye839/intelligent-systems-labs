@@ -1,0 +1,113 @@
+{
+ "encoder": {
+  "kind": "hashing-tfidf",
+  "model": "hashing-tfidf-384",
+  "dim": 384,
+  "ngram": "1-2",
+  "stop_words": "english"
+ },
+ "reranker": {
+  "kind": "lexical-fallback",
+  "model": "coverage-of-query-terms"
+ },
+ "bm25": {
+  "k1": 1.2,
+  "b": 0.75,
+  "idf": "lucene"
+ },
+ "dev": {
+  "dense": {
+   "n": 40,
+   "hit@3": 0.45,
+   "recall@3": 0.45,
+   "mrr@3": 0.275,
+   "hit@20": 0.975,
+   "recall@20": 0.975,
+   "mrr@20": 0.32641021914531976
+  },
+  "bm25": {
+   "n": 40,
+   "hit@3": 0.45,
+   "recall@3": 0.45,
+   "mrr@3": 0.275,
+   "hit@20": 1.0,
+   "recall@20": 1.0,
+   "mrr@20": 0.3817857142857143
+  },
+  "rrf": {
+   "n": 40,
+   "hit@3": 0.45,
+   "recall@3": 0.45,
+   "mrr@3": 0.275,
+   "hit@20": 1.0,
+   "recall@20": 1.0,
+   "mrr@20": 0.3440280552780553
+  },
+  "rrf_ce": {
+   "n": 40,
+   "hit@3": 0.45,
+   "recall@3": 0.45,
+   "mrr@3": 0.275,
+   "hit@20": 1.0,
+   "recall@20": 1.0,
+   "mrr@20": 0.3817857142857143
+  }
+ },
+ "holdout": {},
+ "dev_complementarity": {
+  "both@3": {
+   "k": 3,
+   "both": 17,
+   "only_dense": 1,
+   "only_bm25": 1,
+   "neither": 21
+  },
+  "both@20": {
+   "k": 20,
+   "both": 39,
+   "only_dense": 0,
+   "only_bm25": 1,
+   "neither": 0
+  }
+ },
+ "dev_timing": {
+  "dense_s": 0.00073,
+  "bm25_s": 0.00023,
+  "ce_s": 0.00039
+ },
+ "selection": {
+  "rule": "максимум MRR@3 на dev; при равенстве — Recall@3; затем более простой вариант",
+  "chosen": "bm25",
+  "metrics_dev": {
+   "bm25": {
+    "n": 40,
+    "hit@3": 0.45,
+    "recall@3": 0.45,
+    "mrr@3": 0.275,
+    "hit@20": 1.0,
+    "recall@20": 1.0,
+    "mrr@20": 0.3817857142857143
+   },
+   "rrf": {
+    "n": 40,
+    "hit@3": 0.45,
+    "recall@3": 0.45,
+    "mrr@3": 0.275,
+    "hit@20": 1.0,
+    "recall@20": 1.0,
+    "mrr@20": 0.3440280552780553
+   },
+   "rrf_ce": {
+    "n": 40,
+    "hit@3": 0.45,
+    "recall@3": 0.45,
+    "mrr@3": 0.275,
+    "hit@20": 1.0,
+    "recall@20": 1.0,
+    "mrr@20": 0.3817857142857143
+   }
+  },
+  "commit": null,
+  "config_sha256": "374c878bdf2d23ec"
+ }
+}
