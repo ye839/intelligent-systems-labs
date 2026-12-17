@@ -109,3 +109,26 @@ if lr0_id and os.path.exists(base_hist):
         print("в run lr0 уже есть кривые:", len(have), "точек")
 
 print("записано curve-runs:", n_logged, "в эксперимент", CURVES)
+
+# --- сводный run "lr0_best": лучший trial с кривой ---
+best_path = os.path.join(ROOT, "reports", "lr0_search.json")
+best_hist = os.path.join(ROOT, "runs", "20261212-104917-lr0_search-s0-93c50d", "history.csv")
+if os.path.exists(best_path) and os.path.exists(best_hist):
+    best = json.load(open(best_path, encoding="utf-8"))["best"]
+    for r in client.search_runs([exp.experiment_id], filter_string="tags.best = '1'", max_results=100):
+        client.delete_run(r.info.run_id)
+    run = client.create_run(exp.experiment_id, run_name="lr0_best",
+                            tags={"lab": "lr0", "best": "1", "trial": str(best["number"]),
+                                  "source_run": "20261212-104917-lr0_search-s0-93c50d"})
+    rid = run.info.run_id
+    params = [Param("trial", str(best["number"])), Param("val_acc", str(best["val_acc"])),
+              Param("lr", str(best["params"]["lr"])), Param("n_layers", str(best["params"]["n_layers"])),
+              Param("hidden", str(best["params"]["hidden"])), Param("dropout", str(best["params"]["dropout"])),
+              Param("weight_decay", str(best["params"]["weight_decay"])),
+              Param("batch_size", str(best["params"]["batch_size"])),
+              Param("epochs", "30"), Param("backend", "torch"), Param("split_seed", "0")]
+    client.log_batch(rid, metrics=read_history(best_hist), params=params)
+    client.log_artifact(rid, best_hist)
+    client.log_artifact(rid, os.path.join(ROOT, "lr0", "configs", "best.yaml"))
+    client.set_terminated(rid, status="FINISHED")
+    print("создан сводный run lr0_best:", rid)
