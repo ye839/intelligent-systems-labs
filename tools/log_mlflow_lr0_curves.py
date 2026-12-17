@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""MLflow: кривые обучения LR0 в общий эксперимент "intelligent-systems".
+"""MLflow: кривые обучения LR0.
 
-1) Каждый запуск LR0 с history.csv -> отдельный MLflow-run в эксперименте
-   "intelligent-systems": train_loss / val_loss / val_acc по эпохам + параметры + history.csv.
-2) Для сводного run "lr0" дополнительно пишутся кривые базовой конфигурации (seed 1),
-   чтобы при открытии run "lr0" сразу были видны графики.
+- 161 запуск LR0 -> отдельный эксперимент "intelligent-systems/lr0-curves"
+  (чтобы основной эксперимент intelligent-systems оставался из 9 сводных run'ов);
+- в сводный run "lr0" основного эксперимента пишутся кривые базовой конфигурации
+  (seed 1), если их там ещё нет.
 
     python tools/log_mlflow_lr0_curves.py
 """
@@ -27,14 +27,20 @@ TRACKING = "sqlite:///" + os.path.join(ROOT, "mlflow.db").replace("\\", "/")
 mlflow.set_tracking_uri(TRACKING)
 client = MlflowClient()
 
-EXP_NAME = "intelligent-systems"
-exp = client.get_experiment_by_name(EXP_NAME)
+MAIN = "intelligent-systems"
+CURVES = "intelligent-systems/lr0-curves"
+
+exp = client.get_experiment_by_name(MAIN)
 if exp is None:
     raise SystemExit("нет эксперимента intelligent-systems — сначала tools/log_mlflow.py")
-exp_id = exp.experiment_id
+curve_exp = client.get_experiment_by_name(CURVES)
+if curve_exp is None:
+    curve_exp = client.create_experiment(
+        CURVES, artifact_location="file:" + os.path.join(ROOT, "mlruns", "lr0-curves").replace("\\", "/"))
+curve_id = curve_exp.experiment_id
 
-# идемпотентность: удалить предыдущие curve-runs этого скрипта
-old = client.search_runs([exp_id], filter_string="tags.lr0_curve = '1'", max_results=1000)
+# идемпотентность: удалить прежние curve-runs в этом эксперименте
+old = client.search_runs([curve_id], filter_string="tags.lr0_curve = '1'", max_results=1000)
 for r in old:
     client.delete_run(r.info.run_id)
 if old:
@@ -66,9 +72,9 @@ for run_dir in sorted(glob.glob(os.path.join(ROOT, "runs", "*"))):
     train = cfg.get("train") or {}
     runtime = cfg.get("runtime") or {}
 
-    run = client.create_run(exp_id, run_name=f"lr0/{series} s{seed}",
-                            tags={"lab": "lr0", "lr0_curve": "1",
-                                  "source_run": os.path.basename(run_dir), "series": series})
+    run = client.create_run(curve_id, run_name=f"{series} s{seed}",
+                            tags={"lab": "lr0", "lr0_curve": "1", "series": series,
+                                  "source_run": os.path.basename(run_dir)})
     rid = run.info.run_id
     client.set_tag(rid, "backend", str(runtime.get("backend", "")))
     params = [Param("series", series), Param("seed", str(seed)),
@@ -86,19 +92,20 @@ for run_dir in sorted(glob.glob(os.path.join(ROOT, "runs", "*"))):
     client.set_terminated(rid, status="FINISHED")
     n_logged += 1
 
-# кривые базовой конфигурации (seed 1) — прямо в сводный run "lr0"
+# кривые базовой конфигурации (seed 1) — в сводный run "lr0" основного эксперимента
 base_hist = os.path.join(ROOT, "runs", "20261211-230221-lr0_base_seeds-s1-f30441", "history.csv")
 lr0_id = None
-for r in client.search_runs([exp_id], filter_string="tags.lab = 'lr0'", max_results=500):
+for r in client.search_runs([exp.experiment_id], filter_string="tags.lab = 'lr0'", max_results=500):
     if r.info.run_name == "lr0":
         lr0_id = r.info.run_id
         break
-if lr0_id is None and os.path.exists(os.path.join(ROOT, "reports", "mlflow_run_ids.json")):
-    lr0_id = json.load(open(os.path.join(ROOT, "reports", "mlflow_run_ids.json"),
-                            encoding="utf-8")).get("lr0")
 if lr0_id and os.path.exists(base_hist):
-    client.log_batch(lr0_id, metrics=read_history(base_hist))
-    client.set_tag(lr0_id, "curve_source", "lr0_base_seeds s1 (history.csv, шаг = эпоха)")
-    print("кривые базовой конфигурации добавлены в run lr0:", lr0_id)
+    have = client.get_metric_history(lr0_id, "val_acc")
+    if len(have) < 30:
+        client.log_batch(lr0_id, metrics=read_history(base_hist))
+        client.set_tag(lr0_id, "curve_source", "lr0_base_seeds s1 (history.csv, шаг = эпоха)")
+        print("кривые базовой конфигурации добавлены в run lr0:", lr0_id)
+    else:
+        print("в run lr0 уже есть кривые:", len(have), "точек")
 
-print("записано curve-runs:", n_logged, "в эксперимент", EXP_NAME)
+print("записано curve-runs:", n_logged, "в эксперимент", CURVES)
