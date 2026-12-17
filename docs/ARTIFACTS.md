@@ -1,4 +1,4 @@
-# Где лежат артефакты
+﻿# Где лежат артефакты
 
 ## В репозитории
 
@@ -67,14 +67,14 @@ python -m lr7.eval --version base --runs 3
 python -m lr8.run
 python tools/log_mlflow.py
 ```
-
 ## MLflow: кривые LR0
 
-Кроме сводного эксперимента intelligent-systems (9 запусков lr0…lr8) есть
-intelligent-systems/lr0-curves — по одному MLflow-run на каждый обученный запуск LR0
-(161 запуск). В каждом пишутся метрики по эпохам: 	rain_loss, al_loss, al_acc
-(шаг = эпоха), параметры конфигурации (lr, hidden, dropout, batch_size, backend) и
-history.csv. Заполняется скриптом 	ools/log_mlflow_lr0_curves.py.
+Всё лежит в одном эксперименте **intelligent-systems**:
 
-Посмотреть: MLflow UI → Experiments → intelligent-systems/lr0-curves → Runs → выбрать run →
-вкладка Metrics (графики по эпохам).
+- 9 сводных run'ов lr0 … lr8;
+- 161 run с кривыми обучения LR0 (имена вида lr0/<серия> s<seed>): метрики 	rain_loss,
+  al_loss, al_acc по эпохам (шаг = эпоха), параметры конфигурации и history.csv;
+- в сводный run lr0 дополнительно записаны кривые базовой конфигурации (seed 1),
+  чтобы графики были видны сразу при открытии run.
+
+Заполняется скриптом 	ools/log_mlflow_lr0_curves.py (идемпотентен: прежние curve-runs удаляет).

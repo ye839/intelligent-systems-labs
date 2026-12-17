@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Логирует в MLflow кривые обучения LR0: history.csv каждого запуска -> метрики по эпохам.
+"""MLflow: кривые обучения LR0 в общий эксперимент "intelligent-systems".
+
+1) Каждый запуск LR0 с history.csv -> отдельный MLflow-run в эксперименте
+   "intelligent-systems": train_loss / val_loss / val_acc по эпохам + параметры + history.csv.
+2) Для сводного run "lr0" дополнительно пишутся кривые базовой конфигурации (seed 1),
+   чтобы при открытии run "lr0" сразу были видны графики.
 
     python tools/log_mlflow_lr0_curves.py
-
-Эксперимент "intelligent-systems/lr0-curves": по одному MLflow-run на каждый запуск LR0
-(train_loss, val_loss, val_acc по шагам = эпохам), плюс параметры конфига и history.csv.
 """
 import csv
 import glob
@@ -19,20 +21,39 @@ sys.path.insert(0, ROOT)
 
 import mlflow  # noqa: E402
 from mlflow.entities import Metric, Param  # noqa: E402
+from mlflow.tracking import MlflowClient  # noqa: E402
 
 TRACKING = "sqlite:///" + os.path.join(ROOT, "mlflow.db").replace("\\", "/")
 mlflow.set_tracking_uri(TRACKING)
-client = mlflow.tracking.MlflowClient()
+client = MlflowClient()
 
-EXP_NAME = "intelligent-systems/lr0-curves"
+EXP_NAME = "intelligent-systems"
 exp = client.get_experiment_by_name(EXP_NAME)
-exp_id = exp.experiment_id if exp else client.create_experiment(
-    EXP_NAME, artifact_location="file:" + os.path.join(ROOT, "mlruns", "lr0-curves").replace("\\", "/"))
-print("experiment:", EXP_NAME, "id", exp_id)
+if exp is None:
+    raise SystemExit("нет эксперимента intelligent-systems — сначала tools/log_mlflow.py")
+exp_id = exp.experiment_id
 
-runs = sorted(glob.glob(os.path.join(ROOT, "runs", "*")))
+# идемпотентность: удалить предыдущие curve-runs этого скрипта
+old = client.search_runs([exp_id], filter_string="tags.lr0_curve = '1'", max_results=1000)
+for r in old:
+    client.delete_run(r.info.run_id)
+if old:
+    print("удалены прежние curve-runs:", len(old))
+
+
+def read_history(path):
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            step = int(row.get("epoch") or 0)
+            for key in ("train_loss", "val_loss", "val_acc"):
+                if row.get(key) not in (None, ""):
+                    out.append(Metric(key, float(row[key]), int(time.time() * 1000), step))
+    return out
+
+
 n_logged = 0
-for run_dir in runs:
+for run_dir in sorted(glob.glob(os.path.join(ROOT, "runs", "*"))):
     hist = os.path.join(run_dir, "history.csv")
     if not os.path.exists(hist) or "lr0" not in os.path.basename(run_dir):
         continue
@@ -45,13 +66,11 @@ for run_dir in runs:
     train = cfg.get("train") or {}
     runtime = cfg.get("runtime") or {}
 
-    run = client.create_run(exp_id, run_name=f"{series} s{seed}",
-                            tags={"lab": "lr0", "source_run": os.path.basename(run_dir),
-                                  "series": series})
+    run = client.create_run(exp_id, run_name=f"lr0/{series} s{seed}",
+                            tags={"lab": "lr0", "lr0_curve": "1",
+                                  "source_run": os.path.basename(run_dir), "series": series})
     rid = run.info.run_id
-    for tk, tv in (("lab", "lr0"), ("source_run", os.path.basename(run_dir)),
-                   ("series", series), ("backend", str(runtime.get("backend", "")))):
-        client.set_tag(rid, tk, tv)
+    client.set_tag(rid, "backend", str(runtime.get("backend", "")))
     params = [Param("series", series), Param("seed", str(seed)),
               Param("backend", str(runtime.get("backend", ""))),
               Param("lr", str(train.get("lr", ""))),
@@ -62,17 +81,24 @@ for run_dir in runs:
               Param("hidden", str(model.get("hidden", ""))),
               Param("dropout", str(model.get("dropout", ""))),
               Param("split_seed", str(cfg.get("split_seed", "")))]
-    metrics = []
-    ts = int(time.time() * 1000)
-    with open(hist, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            step = int(row.get("epoch") or 0)
-            for key in ("train_loss", "val_loss", "val_acc"):
-                if row.get(key) not in (None, ""):
-                    metrics.append(Metric(key, float(row[key]), ts, step))
-    client.log_batch(rid, metrics=metrics, params=params)
+    client.log_batch(rid, metrics=read_history(hist), params=params)
     client.log_artifact(rid, hist)
     client.set_terminated(rid, status="FINISHED")
     n_logged += 1
 
-print("записано MLflow-runs:", n_logged)
+# кривые базовой конфигурации (seed 1) — прямо в сводный run "lr0"
+base_hist = os.path.join(ROOT, "runs", "20261211-230221-lr0_base_seeds-s1-f30441", "history.csv")
+lr0_id = None
+for r in client.search_runs([exp_id], filter_string="tags.lab = 'lr0'", max_results=500):
+    if r.info.run_name == "lr0":
+        lr0_id = r.info.run_id
+        break
+if lr0_id is None and os.path.exists(os.path.join(ROOT, "reports", "mlflow_run_ids.json")):
+    lr0_id = json.load(open(os.path.join(ROOT, "reports", "mlflow_run_ids.json"),
+                            encoding="utf-8")).get("lr0")
+if lr0_id and os.path.exists(base_hist):
+    client.log_batch(lr0_id, metrics=read_history(base_hist))
+    client.set_tag(lr0_id, "curve_source", "lr0_base_seeds s1 (history.csv, шаг = эпоха)")
+    print("кривые базовой конфигурации добавлены в run lr0:", lr0_id)
+
+print("записано curve-runs:", n_logged, "в эксперимент", EXP_NAME)
