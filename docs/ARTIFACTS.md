@@ -67,3 +67,14 @@ python -m lr7.eval --version base --runs 3
 python -m lr8.run
 python tools/log_mlflow.py
 ```
+
+## MLflow: кривые LR0
+
+Кроме сводного эксперимента intelligent-systems (9 запусков lr0…lr8) есть
+intelligent-systems/lr0-curves — по одному MLflow-run на каждый обученный запуск LR0
+(161 запуск). В каждом пишутся метрики по эпохам: 	rain_loss, al_loss, al_acc
+(шаг = эпоха), параметры конфигурации (lr, hidden, dropout, batch_size, backend) и
+history.csv. Заполняется скриптом 	ools/log_mlflow_lr0_curves.py.
+
+Посмотреть: MLflow UI → Experiments → intelligent-systems/lr0-curves → Runs → выбрать run →
+вкладка Metrics (графики по эпохам).
